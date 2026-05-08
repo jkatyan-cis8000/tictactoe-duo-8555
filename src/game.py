@@ -7,13 +7,7 @@ class Game:
     def start(self):
         self.ui.display_welcome()
         while True:
-            self.ui.display_board(self.board.grid)
-            row, col = self.get_player_move()
-            self.board.apply_move(row, col, self._current_player)
-            if self.check_game_over():
-                break
-            self.switch_turn()
-        self.ui.display_board(self.board.grid)
+            self.ui.display_board(self.board.display())
             row, col = self.get_player_move()
             self.board.apply_move(row, col, self._current_player)
             result = self.check_game_over()
